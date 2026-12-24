@@ -219,7 +219,7 @@ export const MEMBERS = [
     id: 'm11',
     name: 'GD',
     shortName: 'GD',
-    role: 'Squad Member',
+    role: 'Squad Manager',
     emoji: '🕶️',
     color: '#243025',
     bg: '#ECEFE9',

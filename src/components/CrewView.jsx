@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Heart, Sparkles, X } from 'lucide-react'
 import { GROUP_INFO } from '../data/picnicData'
+import MemberAvatarContent from './MemberLogo'
 
 const FILTERS = [
   { id: 'All', label: 'All' },
@@ -134,7 +135,7 @@ export default function CrewView({ members, onCheer }) {
                   style={{ background: member.bg }}
                   aria-hidden="true"
                 >
-                  {member.emoji}
+                  <MemberAvatarContent member={member} size="md" />
                 </span>
 
                 <span className="member-info">
@@ -223,7 +224,7 @@ export default function CrewView({ members, onCheer }) {
                       fontSize: '2.1rem',
                     }}
                   >
-                    {selectedMember.emoji}
+                    <MemberAvatarContent member={selectedMember} size="lg" />
                   </span>
                   <div>
                     <span

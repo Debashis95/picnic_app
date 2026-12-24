@@ -106,7 +106,7 @@ export default function App() {
   const handleShare = async () => {
     const shareData = {
       title: `${GROUP_INFO.name} — New Year's Day Picnic '27`,
-      text: `${GROUP_INFO.name} is celebrating Jan 1, 2027 (${PICNIC_INFO.timeRange}) at ${PICNIC_INFO.location.name}, ${PICNIC_INFO.location.spot}! 16 members incl. Tunku 👶`,
+      text: `${GROUP_INFO.name} is celebrating Jan 1, 2027 (${PICNIC_INFO.timeRange}) at ${PICNIC_INFO.location.name}, ${PICNIC_INFO.location.spot}! ${members.length} members incl. Tunku 👶`,
       url: window.location.href,
     }
     if (navigator.share) {

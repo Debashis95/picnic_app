@@ -210,7 +210,7 @@ export default function HomeView({
           <div>
             <div className="quick-tile-kicker">Members</div>
             <div className="quick-tile-val">{totalMembers} Total</div>
-            <div className="quick-tile-meta">15 squad + Tunku 👶</div>
+            <div className="quick-tile-meta">16 squad + Tunku 👶</div>
           </div>
         </motion.button>
 

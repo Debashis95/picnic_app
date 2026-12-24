@@ -71,7 +71,7 @@ export default function CountdownCard({ targetISO }) {
 
       {timeLeft.done ? (
         <div style={{ textAlign: 'center', padding: '10px 0', fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
-          Grab your basket — see you at Eco Park Gate 4! 🧺🎉
+          Grab your basket — see you at Saheb Bagan Ghat! 🧺🎉
         </div>
       ) : (
         <div className="countdown-grid">

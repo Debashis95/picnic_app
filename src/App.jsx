@@ -99,7 +99,7 @@ export default function App() {
       await navigator.clipboard.writeText(text)
       showToast('📍 Picnic address copied!')
     } catch {
-      showToast('Eco Park Meadow Lawn, Gate 4')
+      showToast('Saheb Bagan Ghat, Sukchar')
     }
   }
 

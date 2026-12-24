@@ -171,8 +171,8 @@ export default function HomeView({
           </span>
           <div>
             <div className="quick-tile-kicker">Location</div>
-            <div className="quick-tile-val">Eco Park</div>
-            <div className="quick-tile-meta">Gate 4 • Wooden Bridge</div>
+            <div className="quick-tile-val">Saheb Bagan</div>
+            <div className="quick-tile-meta">Sukchar Ghat • 700114</div>
           </div>
         </motion.button>
 

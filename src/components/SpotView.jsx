@@ -39,10 +39,10 @@ export default function SpotView({ onCopyAddress }) {
             <MapPin size={19} color="#FF5E5B" />
             Picnic Spot
           </h2>
-          <span className="section-pill">Gate 4</span>
+          <span className="section-pill">Sukchar</span>
         </div>
 
-        <div className="map-canvas" role="img" aria-label="Illustrated park map showing Gate 4 leading past the pond to the picnic lawn">
+        <div className="map-canvas" role="img" aria-label="Illustrated map showing Harish Chandra Dutta Rd leading to Saheb Bagan Ghat by the river">
           <div className="map-pond">
             <div className="map-pond-shine" />
           </div>
@@ -71,13 +71,13 @@ export default function SpotView({ onCopyAddress }) {
           </svg>
 
           <span className="map-tag" style={{ bottom: 14, left: 14 }}>
-            🚗 Gate 4 Entry
+            🚗 H.C. Dutta Rd
           </span>
           <span className="map-tag" style={{ top: 14, right: 16 }}>
-            🌉 Wooden Bridge
+            🌊 Riverfront
           </span>
           <span className="map-tag" style={{ bottom: 14, right: 16 }}>
-            🌳 Banyan Shade
+            📍 P938+96Q
           </span>
 
           <div className="map-pin-wrap">

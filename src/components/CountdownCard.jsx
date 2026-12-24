@@ -17,22 +17,22 @@ function getTimeLeft(targetISO) {
 function FlipDigit({ value, label }) {
   const formatted = String(value).padStart(2, '0')
   return (
-    <div className="time-box">
-      <div style={{ overflow: 'hidden', height: '1.85rem', position: 'relative' }}>
+    <div className="hero-time-cell">
+      <div className="hero-time-slot">
         <AnimatePresence mode="popLayout" initial={false}>
-          <motion.div
+          <motion.span
             key={formatted}
-            className="time-num"
-            initial={{ y: -18, opacity: 0, scale: 0.85 }}
+            className="hero-time-num"
+            initial={{ y: -12, opacity: 0, scale: 0.85 }}
             animate={{ y: 0, opacity: 1, scale: 1 }}
-            exit={{ y: 18, opacity: 0, scale: 0.85 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+            exit={{ y: 12, opacity: 0, scale: 0.85 }}
+            transition={{ type: 'spring', stiffness: 440, damping: 28 }}
           >
             {formatted}
-          </motion.div>
+          </motion.span>
         </AnimatePresence>
       </div>
-      <div className="time-unit">{label}</div>
+      <span className="hero-time-unit">{label}</span>
     </div>
   )
 }
@@ -48,39 +48,29 @@ export default function CountdownCard({ targetISO }) {
   }, [targetISO])
 
   return (
-    <motion.section
-      className="countdown-card"
-      initial={{ opacity: 0, y: 16, scale: 0.97 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ type: 'spring', stiffness: 320, damping: 24, delay: 0.08 }}
+    <motion.div
+      className="hero-countdown"
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: 'spring', stiffness: 340, damping: 26, delay: 0.22 }}
       aria-label="Countdown to New Year's Day Picnic"
     >
-      <div className="countdown-head">
-        <div className="countdown-label">
-          <motion.span
-            animate={{ rotate: [0, 14, -10, 0] }}
-            transition={{ duration: 3, repeat: Infinity, repeatDelay: 2 }}
-            style={{ display: 'inline-flex' }}
-          >
-            <Sparkles size={17} />
-          </motion.span>
-          {timeLeft.done ? "It's Picnic Time!" : 'Countdown to Picnic'}
-        </div>
-        <span className="countdown-sub">Fri • Jan 1</span>
-      </div>
-
       {timeLeft.done ? (
-        <div style={{ textAlign: 'center', padding: '10px 0', fontFamily: 'var(--font-display)', fontSize: '1.25rem' }}>
-          Grab your basket — see you at Saheb Bagan Ghat! 🧺🎉
+        <div className="hero-countdown-done">
+          <Sparkles size={14} />
+          It’s Picnic Time! See you at Saheb Bagan Ghat! 🎉
         </div>
       ) : (
-        <div className="countdown-grid">
+        <div className="hero-countdown-row">
           <FlipDigit value={timeLeft.days} label="Days" />
-          <FlipDigit value={timeLeft.hours} label="Hours" />
-          <FlipDigit value={timeLeft.minutes} label="Mins" />
-          <FlipDigit value={timeLeft.seconds} label="Secs" />
+          <span className="hero-time-sep" aria-hidden="true">:</span>
+          <FlipDigit value={timeLeft.hours} label="Hrs" />
+          <span className="hero-time-sep" aria-hidden="true">:</span>
+          <FlipDigit value={timeLeft.minutes} label="Min" />
+          <span className="hero-time-sep" aria-hidden="true">:</span>
+          <FlipDigit value={timeLeft.seconds} label="Sec" />
         </div>
       )}
-    </motion.section>
+    </motion.div>
   )
 }

@@ -148,11 +148,9 @@ export default function HomeView({
         <div className="hero-body">
           <h2 className="hero-title">{PICNIC_INFO.title}</h2>
           <p className="hero-tagline">{PICNIC_INFO.tagline}</p>
+          <CountdownCard targetISO={PICNIC_INFO.dateISO} />
         </div>
       </motion.section>
-
-      {/* Live Countdown */}
-      <CountdownCard targetISO={PICNIC_INFO.dateISO} />
 
       {/* Quick Info Navigation Tiles */}
       <motion.div className="quick-grid" variants={item}>

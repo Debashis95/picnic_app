@@ -35,55 +35,81 @@ export default function HomeView({
       initial="hidden"
       animate="show"
     >
-      {/* Animated Group Identity Card featuring কাকাতুয়া_ext. & Logo */}
-      <motion.section className="group-hero-card" variants={item}>
-        <div className="group-accent-bar" aria-hidden="true" />
-        <div className="group-hero-inner">
+      {/* Borderless Editorial Group Masthead featuring কাকাতুয়া_ext. & Free-Floating Logo */}
+      <motion.section className="group-masthead" variants={item}>
+        <div className="masthead-logo-stage">
+          <motion.span
+            className="masthead-aura aura-left"
+            animate={{ scale: [0.9, 1.15, 0.9], opacity: [0.32, 0.5, 0.32] }}
+            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            aria-hidden="true"
+          />
+          <motion.span
+            className="masthead-aura aura-right"
+            animate={{ scale: [1.1, 0.88, 1.1], opacity: [0.28, 0.46, 0.28] }}
+            transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
+            aria-hidden="true"
+          />
+
+          <motion.span
+            className="masthead-spark spark-teal"
+            animate={{ y: [0, -5, 0], scale: [0.85, 1.2, 0.85], opacity: [0.55, 1, 0.55] }}
+            transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+            aria-hidden="true"
+          />
+          <motion.span
+            className="masthead-spark spark-orange"
+            animate={{ y: [0, 4, 0], scale: [1, 0.75, 1], opacity: [0.5, 0.95, 0.5] }}
+            transition={{ duration: 3.1, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+            aria-hidden="true"
+          />
+          <motion.span
+            className="masthead-spark spark-magenta"
+            animate={{ y: [0, -4, 0], scale: [0.8, 1.15, 0.8], opacity: [0.45, 0.9, 0.45] }}
+            transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+            aria-hidden="true"
+          />
+
           <motion.button
             id="group-logo-btn"
-            className="group-logo-wrap"
+            className="masthead-logo-btn"
             onClick={onLogoCheer}
             aria-label={`Celebrate with ${GROUP_INFO.name} logo`}
-            whileHover={{ scale: 1.07, rotate: 4 }}
-            whileTap={{ scale: 0.9, rotate: -10 }}
+            whileHover={{ scale: 1.08, rotate: 5 }}
+            whileTap={{ scale: 0.88, rotate: -10 }}
           >
-            <motion.span
-              className="group-logo-halo"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-              aria-hidden="true"
+            <motion.img
+              src={GROUP_INFO.logo}
+              alt={`${GROUP_INFO.name} logo`}
+              className="masthead-logo-img"
+              animate={{ y: [0, -5, 0], rotate: [-2, 2.5, -2] }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
             />
-            <span className="group-logo-disc">
-              <motion.img
-                src={GROUP_INFO.logo}
-                alt={`${GROUP_INFO.name} logo`}
-                className="group-logo-img"
-                animate={{ y: [0, -3, 0], rotate: [-1.5, 2.5, -1.5] }}
-                transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-              />
-            </span>
           </motion.button>
-
-          <div className="group-hero-text">
-            <motion.div
-              className="group-kicker"
-              initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.14 }}
-            >
-              PRESENTS • PICNIC ’27
-            </motion.div>
-            <motion.h1
-              className="group-name-display"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24, delay: 0.18 }}
-            >
-              {GROUP_INFO.name}
-            </motion.h1>
-            <p className="group-tagline">{GROUP_INFO.tagline}</p>
-          </div>
         </div>
+
+        <motion.h1
+          className="masthead-name"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 24, delay: 0.14 }}
+        >
+          <span className="masthead-name-bn">কাকাতুয়া</span>
+          <span className="masthead-name-ext">_ext.</span>
+        </motion.h1>
+
+        <motion.div
+          className="masthead-meta"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.22 }}
+        >
+          <span className="masthead-rule" aria-hidden="true" />
+          <span className="masthead-kicker">PICNIC ’27 • JAN 1</span>
+          <span className="masthead-rule" aria-hidden="true" />
+        </motion.div>
+
+        <p className="masthead-tagline">{GROUP_INFO.tagline}</p>
       </motion.section>
 
       {/* Picnic Hero Banner */}

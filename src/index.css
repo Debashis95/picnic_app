@@ -1212,146 +1212,186 @@ p {
    ========================================= */
 
 .brand-logo-chip {
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  background: #FFFFFF;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 3px;
-  box-shadow: 0 5px 14px rgba(0, 124, 132, 0.16);
-  border: 1px solid rgba(0, 124, 132, 0.12);
   flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(0, 124, 132, 0.18));
 }
 
 .brand-logo-chip .brand-icon {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 8px;
   box-shadow: none;
 }
 
 .brand-title {
   font-family: var(--font-bengali);
-  font-size: 1.18rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  color: var(--text-main);
+  color: #0F3D3C;
   line-height: 1.05;
 }
 
 .brand-sub {
-  font-size: 0.67rem;
+  font-size: 0.65rem;
   font-weight: 800;
-  color: #007C84;
-  letter-spacing: 0.04em;
+  color: #E85527;
+  letter-spacing: 0.05em;
   margin-top: 1px;
 }
 
-/* Home Group Identity Hero Card */
-.group-hero-card {
-  position: relative;
-  border-radius: 26px;
-  background: #FFFFFF;
-  box-shadow: 0 14px 32px rgba(0, 124, 132, 0.11);
-  border: 1px solid rgba(0, 124, 132, 0.1);
-  overflow: hidden;
-  padding: 18px 16px 16px;
-}
-
-.group-accent-bar {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background: linear-gradient(90deg, #007C84, #00995C, #FFB703, #FF5F1F, #E32636, #C71565);
-}
-
-.group-hero-inner {
+/* Borderless Editorial Group Masthead */
+.group-masthead {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 15px;
+  text-align: center;
+  padding: 6px 8px 4px;
+  position: relative;
 }
 
-.group-logo-wrap {
+.masthead-logo-stage {
   position: relative;
-  width: 82px;
-  height: 82px;
-  flex-shrink: 0;
+  width: 124px;
+  height: 112px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.group-logo-halo {
+.masthead-aura {
   position: absolute;
-  inset: 0;
   border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    #007C84,
-    #00995C,
-    #FFB703,
-    #FF5F1F,
-    #E32636,
-    #C71565,
-    #007C84
-  );
-  padding: 3px;
-  opacity: 0.92;
+  filter: blur(22px);
+  pointer-events: none;
 }
 
-.group-logo-disc {
-  position: relative;
-  z-index: 1;
+.masthead-aura.aura-left {
+  width: 78px;
+  height: 78px;
+  background: #33B8A6;
+  left: 6px;
+  top: 16px;
+}
+
+.masthead-aura.aura-right {
   width: 72px;
   height: 72px;
+  background: #FF7B54;
+  right: 8px;
+  bottom: 12px;
+}
+
+.masthead-spark {
+  position: absolute;
   border-radius: 50%;
-  background: #FFFFFF;
+  pointer-events: none;
+}
+
+.masthead-spark.spark-teal {
+  width: 8px;
+  height: 8px;
+  background: #007C84;
+  top: 14px;
+  right: 12px;
+}
+
+.masthead-spark.spark-orange {
+  width: 7px;
+  height: 7px;
+  background: #FF5F1F;
+  bottom: 22px;
+  left: 10px;
+}
+
+.masthead-spark.spark-magenta {
+  width: 6px;
+  height: 6px;
+  background: #C71565;
+  top: 32px;
+  left: 4px;
+}
+
+.masthead-logo-btn {
+  position: relative;
+  z-index: 2;
+  width: 104px;
+  height: 104px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6px;
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
-.group-logo-img {
+.masthead-logo-img {
   width: 100%;
   height: 100%;
   object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(15, 61, 60, 0.16));
 }
 
-.group-hero-text {
-  min-width: 0;
-  flex: 1;
-}
-
-.group-kicker {
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  color: #007C84;
-  text-transform: uppercase;
-}
-
-.group-name-display {
-  font-family: var(--font-bengali);
-  font-size: 1.82rem;
-  font-weight: 700;
-  line-height: 1.15;
-  color: #1A2F2D;
+.masthead-name {
   margin-top: 2px;
+  font-family: var(--font-bengali);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.masthead-name-bn {
+  color: #0F3D3C;
+}
+
+.masthead-name-ext {
+  color: #E85527;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
 
-.group-tagline {
-  font-size: 0.8rem;
+.masthead-meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 6px;
+  width: 100%;
+  max-width: 240px;
+}
+
+.masthead-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(15, 61, 60, 0.28), transparent);
+}
+
+.masthead-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #007C84;
+  white-space: nowrap;
+}
+
+.masthead-tagline {
+  font-size: 0.82rem;
   color: var(--text-muted);
-  margin-top: 3px;
-  line-height: 1.35;
+  margin-top: 5px;
+  line-height: 1.38;
   font-weight: 500;
+  max-width: 360px;
+  text-wrap: balance;
 }
 
 /* Crew View Enhancements */

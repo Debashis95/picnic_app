@@ -1206,3 +1206,359 @@ p {
   left: 50%;
   border-radius: 4px;
 }
+
+/* =========================================
+   কাকাতুয়া_ext. Brand Logo & Splash Styles
+   ========================================= */
+
+.brand-logo-chip {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  box-shadow: 0 5px 14px rgba(0, 124, 132, 0.16);
+  border: 1px solid rgba(0, 124, 132, 0.12);
+  flex-shrink: 0;
+}
+
+.brand-logo-chip .brand-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.brand-title {
+  font-family: var(--font-bengali);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.05;
+}
+
+.brand-sub {
+  font-size: 0.67rem;
+  font-weight: 800;
+  color: #007C84;
+  letter-spacing: 0.04em;
+  margin-top: 1px;
+}
+
+/* Home Group Identity Hero Card */
+.group-hero-card {
+  position: relative;
+  border-radius: 26px;
+  background: #FFFFFF;
+  box-shadow: 0 14px 32px rgba(0, 124, 132, 0.11);
+  border: 1px solid rgba(0, 124, 132, 0.1);
+  overflow: hidden;
+  padding: 18px 16px 16px;
+}
+
+.group-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #007C84, #00995C, #FFB703, #FF5F1F, #E32636, #C71565);
+}
+
+.group-hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.group-logo-wrap {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.group-logo-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #007C84,
+    #00995C,
+    #FFB703,
+    #FF5F1F,
+    #E32636,
+    #C71565,
+    #007C84
+  );
+  padding: 3px;
+  opacity: 0.92;
+}
+
+.group-logo-disc {
+  position: relative;
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.group-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.group-hero-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.group-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: #007C84;
+  text-transform: uppercase;
+}
+
+.group-name-display {
+  font-family: var(--font-bengali);
+  font-size: 1.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #1A2F2D;
+  margin-top: 2px;
+  letter-spacing: -0.01em;
+}
+
+.group-tagline {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+/* Crew View Enhancements */
+.crew-banner-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.crew-banner-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.member-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+}
+
+.member-card-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 2px 0;
+}
+
+.member-num {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-right: 2px;
+}
+
+.vip-kid-card {
+  background: linear-gradient(135deg, #FFFDF5 0%, #FFF1E3 100%);
+  border: 1.5px solid rgba(255, 95, 31, 0.25);
+  box-shadow: 0 8px 20px rgba(255, 95, 31, 0.12);
+}
+
+.status-badge.vip {
+  background: linear-gradient(135deg, #FF5F1F, #FFB703);
+  color: #FFFFFF;
+}
+
+/* Food Menu Grouping & Drink Badge */
+.menu-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.menu-group-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 8px;
+}
+
+.menu-group-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.menu-group-hint {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.tag-drink {
+  background: #FFF1E3;
+  color: #C2410C;
+}
+
+/* Animated Welcome Splash Intro */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: radial-gradient(circle at 30% 25%, #E0F7F4 0%, #FFF8EC 55%, #FFE8EB 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.splash-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(55px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.splash-orb.orb-teal {
+  width: 260px;
+  height: 260px;
+  background: #22C1A8;
+  top: 8%;
+  left: -40px;
+}
+
+.splash-orb.orb-orange {
+  width: 280px;
+  height: 280px;
+  background: #FF8052;
+  bottom: 10%;
+  right: -50px;
+}
+
+.splash-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.splash-logo-stage {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    #007C84,
+    #00995C,
+    #FFB703,
+    #FF5F1F,
+    #E32636,
+    #C71565,
+    #007C84
+  );
+  box-shadow: 0 18px 42px rgba(0, 124, 132, 0.25);
+}
+
+.splash-logo-disc {
+  position: relative;
+  z-index: 1;
+  width: 152px;
+  height: 152px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.splash-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.splash-title {
+  margin-top: 22px;
+  font-family: var(--font-bengali);
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: #16302E;
+  letter-spacing: -0.01em;
+}
+
+.splash-pill {
+  margin-top: 10px;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.88);
+  color: #007C84;
+  font-size: 0.86rem;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(0, 124, 132, 0.12);
+}
+
+.splash-hint {
+  margin-top: 24px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  letter-spacing: 0.03em;
+}

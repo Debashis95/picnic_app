@@ -9,12 +9,13 @@ import {
   UtensilsCrossed,
   X,
 } from 'lucide-react'
-import { FOOD_ITEMS, MEMBERS, PICNIC_INFO } from './data/picnicData'
+import { FOOD_ITEMS, GROUP_INFO, MEMBERS, PICNIC_INFO } from './data/picnicData'
 import HomeView from './components/HomeView'
 import SpotView from './components/SpotView'
 import CrewView from './components/CrewView'
 import FoodView from './components/FoodView'
 import ConfettiBurst from './components/ConfettiBurst'
+import SplashIntro from './components/SplashIntro'
 
 const TABS = [
   { id: 'home', label: 'Home', icon: Home },
@@ -24,6 +25,7 @@ const TABS = [
 ]
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true)
   const [activeTab, setActiveTab] = useState('home')
   const [members, setMembers] = useState(MEMBERS)
   const [foodItems, setFoodItems] = useState(FOOD_ITEMS)
@@ -40,12 +42,17 @@ export default function App() {
   }
 
   useEffect(() => {
+    const splashTimer = window.setTimeout(() => {
+      setShowSplash(false)
+    }, 1750)
+
     const handleBeforeInstall = (e) => {
       e.preventDefault()
       setDeferredPrompt(e)
     }
     window.addEventListener('beforeinstallprompt', handleBeforeInstall)
     return () => {
+      window.clearTimeout(splashTimer)
       window.removeEventListener('beforeinstallprompt', handleBeforeInstall)
       if (toastTimer.current) window.clearTimeout(toastTimer.current)
     }
@@ -64,9 +71,9 @@ export default function App() {
       const toggled = next.find((item) => item.id === id)
       const allPacked = next.every((item) => item.packed)
       if (allPacked) {
-        triggerConfetti('🎉 Everything is packed! Picnic ready!')
+        triggerConfetti(`🎉 Everything ready for ${GROUP_INFO.name}!`)
       } else if (toggled?.packed) {
-        showToast(`${toggled.emoji} ${toggled.name} packed!`)
+        showToast(`${toggled.emoji} ${toggled.bengaliName} marked ready!`)
       }
       return next
     })
@@ -78,12 +85,16 @@ export default function App() {
     )
     const target = members.find((m) => m.id === id)
     if (target) {
-      showToast(`💛 Cheered for ${target.shortName}!`)
+      showToast(
+        target.isKid
+          ? `👶 Extra hugs for ${target.shortName}!`
+          : `💛 Cheered for ${target.shortName}!`,
+      )
     }
   }
 
   const handleCopyAddress = async () => {
-    const text = `${PICNIC_INFO.location.name} (${PICNIC_INFO.location.spot}), ${PICNIC_INFO.location.address}`
+    const text = `${GROUP_INFO.name} Picnic '27 — ${PICNIC_INFO.location.name} (${PICNIC_INFO.location.spot}), ${PICNIC_INFO.location.address}`
     try {
       await navigator.clipboard.writeText(text)
       showToast('📍 Picnic address copied!')
@@ -94,8 +105,8 @@ export default function App() {
 
   const handleShare = async () => {
     const shareData = {
-      title: "New Year's Day Picnic '27",
-      text: `Join us on ${PICNIC_INFO.dateDisplay} (${PICNIC_INFO.timeRange}) at ${PICNIC_INFO.location.name}, ${PICNIC_INFO.location.spot}!`,
+      title: `${GROUP_INFO.name} — New Year's Day Picnic '27`,
+      text: `${GROUP_INFO.name} is celebrating Jan 1, 2027 (${PICNIC_INFO.timeRange}) at ${PICNIC_INFO.location.name}, ${PICNIC_INFO.location.spot}! 16 members incl. Tunku 👶`,
       url: window.location.href,
     }
     if (navigator.share) {
@@ -115,7 +126,7 @@ export default function App() {
       deferredPrompt.prompt()
       const { outcome } = await deferredPrompt.userChoice
       if (outcome === 'accepted') {
-        showToast('🎊 Picnic ’27 installed!')
+        showToast(`🎊 ${GROUP_INFO.name} installed!`)
       }
       setDeferredPrompt(null)
     } else {
@@ -129,14 +140,13 @@ export default function App() {
   }
 
   const packedCount = foodItems.filter((f) => f.packed).length
-  const goingCount = members.filter((m) => m.status === 'Going').length
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="app-viewport">
-        <div className="ambient-blob blob-sun" aria-hidden="true" />
+        <div className="ambient-blob blob-teal" aria-hidden="true" />
         <div className="ambient-blob blob-coral" aria-hidden="true" />
-        <div className="ambient-blob blob-mint" aria-hidden="true" />
+        <div className="ambient-blob blob-sun" aria-hidden="true" />
 
         <div className="phone-shell">
           <div className="gingham-ribbon" aria-hidden="true" />
@@ -146,18 +156,22 @@ export default function App() {
             <button
               className="brand-mark"
               onClick={() => handleTabChange('home')}
-              aria-label="Go to Picnic '27 Home"
+              aria-label={`Go to ${GROUP_INFO.name} Home`}
             >
-              <motion.img
-                src="/pwa-192x192.png"
-                alt=""
-                className="brand-icon"
-                whileHover={{ rotate: -8, scale: 1.06 }}
+              <motion.span
+                className="brand-logo-chip"
+                whileHover={{ rotate: -8, scale: 1.07 }}
                 whileTap={{ scale: 0.92 }}
-              />
+              >
+                <img
+                  src={GROUP_INFO.logo}
+                  alt={GROUP_INFO.name}
+                  className="brand-icon"
+                />
+              </motion.span>
               <div style={{ textAlign: 'left' }}>
-                <div className="brand-title">Picnic ’27</div>
-                <div className="brand-sub">JAN 1 • NEW YEAR</div>
+                <div className="brand-title">{GROUP_INFO.name}</div>
+                <div className="brand-sub">JAN 1 • PICNIC ’27</div>
               </div>
             </button>
 
@@ -199,11 +213,13 @@ export default function App() {
                   <HomeView
                     onNavigate={handleTabChange}
                     onCelebrate={() =>
-                      triggerConfetti('🎉 Happy New Year 2027 Picnic!')
+                      triggerConfetti(`🎉 Happy 2027, ${GROUP_INFO.name}!`)
+                    }
+                    onLogoCheer={() =>
+                      triggerConfetti(`🦜 ${GROUP_INFO.name} Rocks!`)
                     }
                     packedCount={packedCount}
                     totalFood={foodItems.length}
-                    goingCount={goingCount}
                     totalMembers={members.length}
                   />
                 </motion.div>
@@ -314,6 +330,9 @@ export default function App() {
             >
               <motion.div
                 className="sheet-panel"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Install app instructions"
                 initial={{ y: '100%' }}
                 animate={{ y: 0 }}
                 exit={{ y: '100%' }}
@@ -332,12 +351,12 @@ export default function App() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <img
                     src="/pwa-192x192.png"
-                    alt="Picnic '27 app icon"
+                    alt={`${GROUP_INFO.name} app icon`}
                     style={{ width: 52, height: 52, borderRadius: 16, boxShadow: 'var(--shadow-sm)' }}
                   />
                   <div>
-                    <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 700 }}>
-                      Install Picnic ’27
+                    <h3 style={{ fontFamily: 'var(--font-bengali)', fontSize: '1.28rem', fontWeight: 700 }}>
+                      Install {GROUP_INFO.name}
                     </h3>
                     <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>
                       Works offline on your home screen!
@@ -381,6 +400,9 @@ export default function App() {
 
         {/* Confetti Layer */}
         <ConfettiBurst burstKey={burstKey} />
+
+        {/* Animated Welcome Splash with Cockatoo Logo */}
+        <SplashIntro show={showSplash} onDone={() => setShowSplash(false)} />
       </div>
     </MotionConfig>
   )

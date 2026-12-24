@@ -1,7 +1,8 @@
 import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 
-const COLORS = ['#FF5E5B', '#FFB703', '#1F9D63', '#2FA4FF', '#F26B9E', '#FFE066']
+// Palette inspired directly by the কাকাতুয়া_ext. geometric cockatoo logo
+const COLORS = ['#007C84', '#00995C', '#FF5F1F', '#E32636', '#C71565', '#FFB703']
 
 function pseudoRandom(seed) {
   const x = Math.sin(seed * 12.9898 + 78.233) * 43758.5453
@@ -11,12 +12,12 @@ function pseudoRandom(seed) {
 export default function ConfettiBurst({ burstKey }) {
   const pieces = useMemo(() => {
     if (!burstKey) return []
-    return Array.from({ length: 34 }, (_, i) => {
+    return Array.from({ length: 38 }, (_, i) => {
       const seed = burstKey * 100 + i + 1
       const angle = pseudoRandom(seed) * Math.PI * 2
-      const distance = 90 + pseudoRandom(seed + 1) * 185
+      const distance = 90 + pseudoRandom(seed + 1) * 195
       const x = Math.cos(angle) * distance
-      const y = Math.sin(angle) * distance - 90 - pseudoRandom(seed + 2) * 80
+      const y = Math.sin(angle) * distance - 90 - pseudoRandom(seed + 2) * 85
       const rotate = (pseudoRandom(seed + 3) - 0.5) * 720
       const size = 7 + pseudoRandom(seed + 4) * 7
       const isCircle = i % 3 === 0

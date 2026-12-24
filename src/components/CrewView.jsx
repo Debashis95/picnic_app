@@ -1,19 +1,28 @@
 import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Heart, UtensilsCrossed, X } from 'lucide-react'
+import { Heart, Sparkles, X } from 'lucide-react'
+import { GROUP_INFO } from '../data/picnicData'
 
-const FILTERS = ['All', 'Going', 'Maybe']
+const FILTERS = [
+  { id: 'All', label: 'All' },
+  { id: 'Squad', label: 'Squad' },
+  { id: 'VIP', label: 'Baby Boy 👶' },
+]
 
 export default function CrewView({ members, onCheer }) {
   const [filter, setFilter] = useState('All')
   const [selected, setSelected] = useState(null)
 
-  const filtered = members.filter((m) =>
-    filter === 'All' ? true : m.status === filter,
-  )
+  const adultCount = members.filter((m) => !m.isKid).length
+  const kidCount = members.filter((m) => m.isKid).length
 
-  const goingCount = members.filter((m) => m.status === 'Going').length
+  const filtered = members.filter((m) => {
+    if (filter === 'Squad') return !m.isKid
+    if (filter === 'VIP') return m.isKid
+    return true
+  })
+
   const selectedMember = selected
     ? members.find((m) => m.id === selected.id) || selected
     : null
@@ -24,11 +33,11 @@ export default function CrewView({ members, onCheer }) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
     >
-      {/* Crew Summary Card */}
+      {/* Crew Summary Card featuring কাকাতুয়া_ext. */}
       <motion.section
         className="card"
         style={{
-          background: 'linear-gradient(135deg, #1E96FC 0%, #38BDF8 100%)',
+          background: 'linear-gradient(135deg, #007C84 0%, #00995C 100%)',
           color: '#FFFFFF',
           border: 'none',
         }}
@@ -36,53 +45,60 @@ export default function CrewView({ members, onCheer }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 340, damping: 26 }}
       >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
           <div>
-            <div style={{ fontSize: '0.75rem', fontWeight: 800, opacity: 0.9, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-              Picnic Squad
+            <div style={{ fontSize: '0.78rem', fontWeight: 800, opacity: 0.92, letterSpacing: '0.02em', fontFamily: 'var(--font-bengali)' }}>
+              {GROUP_INFO.name} Squad
             </div>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 700, marginTop: 2 }}>
-              {members.length} Awesome Friends
+              {members.length} Members Total
             </h2>
             <p style={{ fontSize: '0.82rem', opacity: 0.94, marginTop: 3 }}>
-              {goingCount} confirmed going • {members.length - goingCount} confirming soon
+              {adultCount} friends + Tunku (Baby Boy) 👶
             </p>
           </div>
-          <motion.span
-            style={{ fontSize: '2.5rem', lineHeight: 1 }}
-            animate={{ rotate: [-6, 6, -6] }}
-            transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+          <motion.div
+            className="crew-banner-logo"
+            animate={{ rotate: [-5, 5, -5], y: [0, -3, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           >
-            🥳
-          </motion.span>
+            <img src={GROUP_INFO.logo} alt={GROUP_INFO.name} />
+          </motion.div>
         </div>
       </motion.section>
 
       {/* Filter Pills with layoutId */}
-      <div className="filter-bar" role="tablist" aria-label="Filter members by RSVP status">
+      <div className="filter-bar" role="tablist" aria-label="Filter members">
         {FILTERS.map((f) => {
-          const active = filter === f
+          const active = filter === f.id
+          const count =
+            f.id === 'All'
+              ? members.length
+              : f.id === 'Squad'
+                ? adultCount
+                : kidCount
           return (
             <button
-              key={f}
-              id={`crew-filter-${f.toLowerCase()}`}
+              key={f.id}
+              id={`crew-filter-${f.id.toLowerCase()}`}
               role="tab"
               aria-selected={active}
               className={`filter-pill ${active ? 'active' : ''}`}
-              onClick={() => setFilter(f)}
+              onClick={() => setFilter(f.id)}
             >
               {active && (
                 <motion.span
                   layoutId="crewFilterPill"
                   className="filter-pill-bg"
+                  style={{
+                    background: '#007C84',
+                    boxShadow: '0 6px 14px rgba(0, 124, 132, 0.28)',
+                  }}
                   transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                 />
               )}
               <span className="filter-pill-label">
-                {f}{' '}
-                {f === 'All'
-                  ? `(${members.length})`
-                  : `(${members.filter((m) => m.status === f).length})`}
+                {f.label} ({count})
               </span>
             </button>
           )
@@ -103,56 +119,51 @@ export default function CrewView({ members, onCheer }) {
                 type: 'spring',
                 stiffness: 360,
                 damping: 26,
-                delay: Math.min(index * 0.04, 0.2),
+                delay: Math.min(index * 0.03, 0.22),
               }}
-              className="member-card"
-              onClick={() => setSelected(member)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault()
-                  setSelected(member)
-                }
-              }}
+              className={`member-card ${member.isKid ? 'vip-kid-card' : ''}`}
               whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
             >
-              <span
-                className="member-avatar"
-                style={{ background: member.bg }}
-                aria-hidden="true"
+              <button
+                className="member-card-main"
+                onClick={() => setSelected(member)}
+                aria-label={`View details for ${member.name}`}
               >
-                {member.emoji}
-              </span>
+                <span
+                  className="member-avatar"
+                  style={{ background: member.bg }}
+                  aria-hidden="true"
+                >
+                  {member.emoji}
+                </span>
 
-              <div className="member-info">
-                <div className="member-name-row">
-                  <span className="member-name">{member.name}</span>
-                  <span
-                    className={`status-badge ${member.status === 'Going' ? 'going' : 'maybe'}`}
-                  >
-                    {member.status}
+                <span className="member-info">
+                  <span className="member-name-row">
+                    <span className="member-name">
+                      {!member.isKid && (
+                        <span className="member-num">{index + 1}.</span>
+                      )}{' '}
+                      {member.name}
+                    </span>
+                    <span
+                      className={`status-badge ${member.isKid ? 'vip' : 'going'}`}
+                    >
+                      {member.status}
+                    </span>
                   </span>
-                </div>
-                <div className="member-role" style={{ color: member.color }}>
-                  {member.role}
-                </div>
-                <div className="member-bringing">
-                  Bringing: {member.bringing}
-                </div>
-              </div>
+                  <span className="member-role" style={{ color: member.color }}>
+                    {member.role}
+                  </span>
+                </span>
+              </button>
 
               <motion.button
                 className="cheer-pill"
                 aria-label={`Send cheer to ${member.name}`}
                 whileTap={{ scale: 1.28 }}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onCheer(member.id)
-                }}
+                onClick={() => onCheer(member.id)}
               >
-                <Heart size={13} fill="#FF5E5B" color="#FF5E5B" />
+                <Heart size={13} fill="#E32636" color="#E32636" />
                 {member.cheers}
               </motion.button>
             </motion.div>
@@ -216,7 +227,7 @@ export default function CrewView({ members, onCheer }) {
                   </span>
                   <div>
                     <span
-                      className={`status-badge ${selectedMember.status === 'Going' ? 'going' : 'maybe'}`}
+                      className={`status-badge ${selectedMember.isKid ? 'vip' : 'going'}`}
                     >
                       {selectedMember.status}
                     </span>
@@ -230,14 +241,11 @@ export default function CrewView({ members, onCheer }) {
                 </div>
 
                 <div className="card" style={{ marginTop: 18, padding: 14, boxShadow: 'var(--shadow-sm)' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-soft)', textTransform: 'uppercase' }}>
-                    <UtensilsCrossed size={14} color="#1F9D63" />
-                    Bringing to the Blanket
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: '0.75rem', fontWeight: 800, color: 'var(--text-soft)', textTransform: 'uppercase' }}>
+                    <Sparkles size={14} color="#00995C" />
+                    <span style={{ fontFamily: 'var(--font-bengali)' }}>{GROUP_INFO.name}</span> Note
                   </div>
-                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.05rem', fontWeight: 600, marginTop: 4 }}>
-                    {selectedMember.bringing}
-                  </div>
-                  <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 8, lineHeight: 1.45 }}>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-main)', marginTop: 8, lineHeight: 1.48, fontWeight: 500 }}>
                     “{selectedMember.note}”
                   </p>
                 </div>
